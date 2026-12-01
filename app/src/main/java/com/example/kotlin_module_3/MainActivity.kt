@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
 import com.example.kotlin_module_3.ui.screens.CardListScreen
+import com.example.kotlin_module_3.ui.screens.CounterScreen
 import com.example.kotlin_module_3.ui.theme.AppTheme
 
 class MainActivity : ComponentActivity() {
@@ -25,7 +26,7 @@ class MainActivity : ComponentActivity() {
                 Surface(
                     modifier = Modifier.fillMaxSize()
                 ) {
-                    CardListScreen()
+                    CounterScreen()
                 }
             }
         }
