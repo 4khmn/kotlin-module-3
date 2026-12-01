@@ -7,6 +7,7 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
+import com.example.kotlin_module_3.ui.navigation.AppNavHost
 import com.example.kotlin_module_3.ui.screens.CardListScreen
 import com.example.kotlin_module_3.ui.screens.CounterScreen
 import com.example.kotlin_module_3.ui.theme.AppTheme
@@ -26,7 +27,7 @@ class MainActivity : ComponentActivity() {
                 Surface(
                     modifier = Modifier.fillMaxSize()
                 ) {
-                    CounterScreen()
+                    AppNavHost()
                 }
             }
         }
