@@ -6,10 +6,10 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
+import androidx.compose.material3.windowsizeclass.ExperimentalMaterial3WindowSizeClassApi
+import androidx.compose.material3.windowsizeclass.calculateWindowSizeClass
 import androidx.compose.ui.Modifier
-import com.example.kotlin_module_3.ui.navigation.AppNavHost
-import com.example.kotlin_module_3.ui.screens.CardListScreen
-import com.example.kotlin_module_3.ui.screens.CounterScreen
+import com.example.kotlin_module_3.ui.screens.AdaptiveScreen
 import com.example.kotlin_module_3.ui.theme.AppTheme
 
 class MainActivity : ComponentActivity() {
@@ -18,16 +18,18 @@ class MainActivity : ComponentActivity() {
         private const val TAG = "MainActivityLifecycle"
     }
 
+    @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         Log.d(TAG, "onCreate")
 
         setContent {
+            val windowSize = calculateWindowSizeClass(this)
             AppTheme {
                 Surface(
                     modifier = Modifier.fillMaxSize()
                 ) {
-                    AppNavHost()
+                    AdaptiveScreen(windowSize = windowSize.widthSizeClass)
                 }
             }
         }
